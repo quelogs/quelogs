@@ -21,7 +21,7 @@ import {
 } from '@/lib/contact'
 
 const FIELD_CLASS_NAME =
-  'min-h-12 rounded-xl border border-brand-line bg-brand-surface px-3.5 text-base font-normal text-brand-ink outline-none transition focus:border-brand-focus focus:ring-3 focus:ring-brand-focus/30'
+  'box-border block min-h-12 w-full min-w-0 rounded-xl border border-brand-line bg-brand-surface px-3.5 text-base font-normal text-brand-ink outline-none transition focus:border-brand-focus focus:ring-3 focus:ring-brand-focus/30'
 const PRODUCT_QUERY_VALUES = [...CONTACT_PRODUCT_VALUES]
 const TOPIC_QUERY_VALUES = [...CONTACT_TOPIC_VALUES]
 
@@ -117,7 +117,7 @@ export default function ContactForm() {
   return (
     <section
       aria-labelledby="contact-form-title"
-      className="rounded-3xl border border-brand-line bg-brand-surface p-5 shadow-[0_16px_48px_rgba(32,54,50,0.08)] sm:p-8"
+      className="rounded-3xl border border-brand-line bg-brand-surface p-5 shadow-[0_16px_48px_rgba(32,54,50,0.08)] dark:bg-black sm:p-8"
       id="contact-form"
     >
       <div>
@@ -133,9 +133,13 @@ export default function ContactForm() {
         </p>
       </div>
 
-      <form className="mt-7 grid gap-5" noValidate onSubmit={handleSubmit(values => contactMutation.mutate(values))}>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-name">
+      <form
+        className="mt-7 grid min-w-0 gap-5"
+        noValidate
+        onSubmit={handleSubmit(values => contactMutation.mutate(values))}
+      >
+        <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+          <label className="grid min-w-0 gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-name">
             Your name
             <input
               {...register('name')}
@@ -151,7 +155,7 @@ export default function ContactForm() {
               </span>
             )}
           </label>
-          <label className="grid gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-email">
+          <label className="grid min-w-0 gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-email">
             Email address
             <input
               {...register('email')}
@@ -170,8 +174,8 @@ export default function ContactForm() {
           </label>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-topic">
+        <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+          <label className="grid min-w-0 gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-topic">
             What is this about?
             <select
               {...topicField}
@@ -198,7 +202,7 @@ export default function ContactForm() {
             )}
           </label>
 
-          <label className="grid gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-product">
+          <label className="grid min-w-0 gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-product">
             Product (optional)
             <select
               {...productField}
@@ -227,13 +231,13 @@ export default function ContactForm() {
           </label>
         </div>
 
-        <label className="grid gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-message">
+        <label className="grid min-w-0 gap-2 text-sm font-medium text-brand-ink-soft" htmlFor="contact-message">
           Your message
           <textarea
             {...register('message')}
             aria-describedby={errors.message ? 'contact-message-error' : undefined}
             aria-invalid={Boolean(errors.message)}
-            className="min-h-36 resize-y rounded-xl border border-brand-line bg-brand-surface px-3.5 py-3 text-base font-normal leading-6 text-brand-ink outline-none transition focus:border-brand-focus focus:ring-3 focus:ring-brand-focus/30"
+            className="box-border block min-h-36 w-full min-w-0 resize-y rounded-xl border border-brand-line bg-brand-surface px-3.5 py-3 text-base font-normal leading-6 text-brand-ink outline-none transition focus:border-brand-focus focus:ring-3 focus:ring-brand-focus/30"
             id="contact-message"
             placeholder="A few details about what you need is a great start."
             rows={5}

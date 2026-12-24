@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Megaphone, Menu, Sprout, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BOOK_DEMO_HREF } from '@/lib/contact'
@@ -71,6 +71,18 @@ function handleDesktopMenuMouseLeave(event: MouseEvent<HTMLDetailsElement>) {
 
 export default function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    function updateScrollState() {
+      setIsScrolled(window.scrollY > 12)
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   function handleCloseMobileMenu() {
     setIsMobileMenuOpen(false)
@@ -82,7 +94,11 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
-      <div className="relative mx-auto max-w-5xl rounded-2xl border border-brand-line bg-brand-surface/95 px-4 shadow-[0_8px_30px_rgba(27,51,43,0.07)] backdrop-blur-xl sm:rounded-xl sm:px-6">
+      <div
+        className={`relative mx-auto w-full ${
+          isScrolled ? 'max-w-5xl' : 'max-w-[100vw]'
+        } rounded-2xl border border-brand-line bg-brand-surface/95 px-4 shadow-[0_8px_30px_rgba(27,51,43,0.07)] backdrop-blur-xl transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none sm:rounded-xl sm:px-6`}
+      >
         <div className="flex min-h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
