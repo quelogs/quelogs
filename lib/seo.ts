@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const SITE_NAME = 'Quelogs'
 export const SITE_URL = 'https://quelogs.com'
 export const SITE_DESCRIPTION =
-  'Quelogs builds focused software for small business marketing, job search organization, and property lead management.'
+  'Quelogs builds focused software for small business marketing and job search organization.'
 export const DEFAULT_TITLE = 'Practical Software for Everyday Work | Quelogs'
 export const SOCIAL_IMAGE = '/opengraph-image'
 export const SOCIAL_IMAGE_ALT = 'Quelogs: practical software for everyday work'

@@ -2,17 +2,17 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { BOOK_DEMO_HREF } from '@/lib/contact'
 
-const PIPELINE_COLUMNS = [
-  { title: 'New', person: 'Asha Rai', detail: '2-bed home' },
-  { title: 'Visit', person: 'Mina Park', detail: 'Friday, 11:00' },
-  { title: 'Offer', person: 'Zoe Hart', detail: 'Awaiting reply' },
+const APPLICATION_STAGES = [
+  { title: 'Applied', company: 'Northstar', role: 'Product designer', detail: 'Follow up Friday' },
+  { title: 'Interview', company: 'Juniper Labs', role: 'UX researcher', detail: 'Tomorrow, 11:00' },
+  { title: 'Offer', company: 'Morrow Studio', role: 'Product designer', detail: 'Reviewing' },
 ]
 
-function SproutPreview() {
+function CallbackPreview() {
   return (
     <div
       role="img"
-      aria-label="Concept preview of a Sprout property sales pipeline"
+      aria-label="Concept preview of a Callback job application tracker"
       className="rounded-[1.75rem] border border-brand-line bg-brand-surface p-3 shadow-[0_24px_60px_rgba(32,54,50,0.12)] motion-safe:animate-[fade-up_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-safe:animation-delay-120 sm:p-4"
     >
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
@@ -21,36 +21,28 @@ function SproutPreview() {
           <span className="size-2 rounded-full bg-brand-gold" />
           <span className="size-2 rounded-full bg-product-callback" />
         </div>
-        <span className="text-[11px] font-medium text-brand-muted">Sprout concept preview</span>
+        <span className="text-[11px] font-medium text-brand-muted">Callback concept preview</span>
       </div>
 
-      <div className="rounded-2xl bg-product-sprout-soft p-3 sm:p-4">
+      <div className="rounded-2xl bg-product-callback-soft p-3 sm:p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-product-sprout">Sprout</p>
-            <p className="mt-1 text-lg font-semibold tracking-[-0.03em] text-brand-ink">Sales pipeline</p>
+            <p className="text-xs font-medium text-product-callback">Callback</p>
+            <p className="mt-1 text-lg font-semibold tracking-[-0.03em] text-brand-ink">Application tracker</p>
           </div>
           <span className="rounded-full bg-brand-surface px-2.5 py-1 text-[10px] font-medium text-brand-body">
-            Sample data
+            Concept preview
           </span>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
-          {PIPELINE_COLUMNS.map(({ title, person, detail }) => (
+          {APPLICATION_STAGES.map(({ title, company, role, detail }) => (
             <div key={title} className="min-w-0 rounded-xl bg-brand-surface/75 p-2">
-              <div className="flex items-center justify-between gap-1">
-                <span className="truncate text-[10px] font-semibold text-brand-ink">{title}</span>
-                <span className="text-[9px] text-brand-muted">1</span>
-              </div>
+              <p className="truncate text-[10px] font-semibold text-product-callback">{title}</p>
               <div className="mt-2 rounded-lg bg-brand-surface p-2 shadow-sm shadow-brand-ink/5">
-                <span className="grid size-6 place-items-center rounded-full bg-brand-green text-[9px] font-semibold text-white">
-                  {person
-                    .split(' ')
-                    .map(part => part[0])
-                    .join('')}
-                </span>
-                <p className="mt-2 truncate text-[9px] font-semibold text-brand-ink">{person}</p>
-                <p className="mt-0.5 truncate text-[8px] text-brand-muted">{detail}</p>
+                <p className="truncate text-[9px] font-semibold text-brand-ink">{company}</p>
+                <p className="mt-1 truncate text-[8px] text-brand-body">{role}</p>
+                <p className="mt-2 truncate text-[8px] text-brand-muted">{detail}</p>
               </div>
             </div>
           ))}
@@ -74,8 +66,7 @@ export default function HeroSection() {
             Working software.
           </h1>
           <p className="mt-6 max-w-lg text-base leading-7 text-brand-body sm:text-lg sm:leading-8">
-            Quelogs builds focused products for marketing, job search, and real estate. Each does its job, with nothing
-            extra.
+            Quelogs builds focused products for marketing and job search. Each does its job, with nothing extra.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
@@ -98,7 +89,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <SproutPreview />
+        <CallbackPreview />
       </div>
     </section>
   )

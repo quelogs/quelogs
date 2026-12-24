@@ -1,3 +1,5 @@
+import ScrollReveal from '@/components/partial/ScrollReveal'
+
 const STEPS = [
   {
     title: 'Find the urgent problem',
@@ -26,17 +28,19 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        <ol className="mt-10 grid divide-y divide-brand-line border-y border-brand-line md:grid-cols-3 md:divide-x md:divide-y-0">
-          {STEPS.map(({ title, description }, index) => (
-            <li key={title} className="py-6 md:px-6 md:py-7 md:first:pl-0 md:last:pr-0">
-              <span className="text-xs font-bold tracking-[0.12em] text-brand-accent">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight text-brand-ink">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-brand-body">{description}</p>
-            </li>
-          ))}
-        </ol>
+        <ScrollReveal className="mt-10">
+          <ol className="grid divide-y divide-brand-line border-y border-brand-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            {STEPS.map(({ title, description }, index) => (
+              <li key={title} className="group py-6 md:px-6 md:py-7 md:first:pl-0 md:last:pr-0">
+                <span className="inline-block text-xs font-bold tracking-[0.12em] text-brand-accent motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-4 text-xl font-semibold tracking-tight text-brand-ink">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-brand-body">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </ScrollReveal>
       </div>
     </section>
   )

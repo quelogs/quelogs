@@ -15,18 +15,17 @@ export const CONTACT_TOPIC_VALUES = [
 export const CONTACT_TOPIC_LABELS = {
   'product-question': 'Product question',
   pricing: 'Pricing',
-  'book-a-demo': 'Book a demo',
+  'book-a-demo': 'Request a demo',
   partnership: 'Partnership',
   careers: 'Careers',
   other: 'Something else',
 } satisfies Record<(typeof CONTACT_TOPIC_VALUES)[number], string>
 
-export const CONTACT_PRODUCT_VALUES = ['marketmint', 'callback', 'sprout'] as const
+export const CONTACT_PRODUCT_VALUES = ['marketmint', 'callback'] as const
 
 export const CONTACT_PRODUCT_LABELS = {
   marketmint: 'MarketMint',
   callback: 'Callback',
-  sprout: 'Sprout',
 } satisfies Record<(typeof CONTACT_PRODUCT_VALUES)[number], string>
 
 export const contactFormSchema = z.object({

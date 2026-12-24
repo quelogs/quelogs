@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
             marginTop: 24,
           }}
         >
-          Marketing · Job search · Property leads
+          Marketing · Job search
         </div>
       </div>
 

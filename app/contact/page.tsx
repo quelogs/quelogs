@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Contact',
-  description: 'Contact Quelogs with questions about our marketing, job search, and property lead management software.',
+  description: 'Contact Quelogs with questions about our marketing and job search software.',
   path: '/contact',
 })
 

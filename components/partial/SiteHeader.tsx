@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState, type MouseEvent } from 'react'
-import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Megaphone, Menu, Sprout, X, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Megaphone, Menu, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BOOK_DEMO_HREF } from '@/lib/contact'
 
@@ -26,13 +26,6 @@ const PRODUCTS: {
     href: '/#callback',
     Icon: BriefcaseBusiness,
     iconClassName: 'bg-product-callback-soft text-product-callback',
-  },
-  {
-    name: 'Sprout',
-    description: 'Keep property leads on track',
-    href: '/#sprout',
-    Icon: Sprout,
-    iconClassName: 'bg-product-sprout-soft text-product-sprout',
   },
 ]
 
@@ -93,20 +86,22 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
+    <header className={`sticky top-0 z-50 px-3 ${isScrolled ? 'sm:px-6 pt-3' : 'sm:px-0'}`}>
       <div
         className={`relative mx-auto w-full ${
-          isScrolled ? 'max-w-5xl' : 'max-w-[100vw]'
-        } rounded-2xl border border-brand-line bg-brand-surface/95 px-4 shadow-[0_8px_30px_rgba(27,51,43,0.07)] backdrop-blur-xl transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none sm:rounded-xl sm:px-6`}
+          isScrolled
+            ? 'max-w-5xl sm:rounded-2xl border border-brand-line sm:px-6 '
+            : 'max-w-full rounded-none border-b border-white sm:px-16'
+        } bg-black px-4 shadow-[0_8px_30px_rgba(27,51,43,0.07)] backdrop-blur-xl transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none`}
       >
-        <div className="flex min-h-16 items-center justify-between gap-4">
+        <div className="flex min-h-16 items-center justify-between gap-4 py-4">
           <div className="flex items-center gap-4">
             <Link
               href="/"
               aria-label="Quelogs home"
               className="inline-flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-focus"
             >
-              <span className="text-[1.35rem] font-bold tracking-[-0.045em] text-brand-ink sm:text-[1.45rem]">
+              <span className="text-[1.35rem] font-bold tracking-[-0.045em] text-brand-ink sm:text-[2rem]">
                 Quelogs
               </span>
             </Link>

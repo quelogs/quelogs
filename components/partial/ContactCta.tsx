@@ -1,12 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { BOOK_DEMO_HREF } from '@/lib/contact'
+import ScrollReveal from '@/components/partial/ScrollReveal'
 const CONTACT_HREF = '/contact'
 
 export default function ContactCta() {
   return (
     <section aria-labelledby="contact-cta-title" className="bg-brand-gold-soft py-8 sm:py-10">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <ScrollReveal className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 rounded-3xl bg-brand-surface px-6 py-7 shadow-sm shadow-brand-ink/5 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 id="contact-cta-title" className="text-2xl font-bold tracking-[-0.04em] text-brand-ink sm:text-3xl">
@@ -33,7 +34,7 @@ export default function ContactCta() {
             </Link>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

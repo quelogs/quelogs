@@ -9,7 +9,6 @@ const FOOTER_GROUPS = [
     links: [
       { label: 'MarketMint', href: '/#marketmint' },
       { label: 'Callback', href: '/#callback' },
-      { label: 'Sprout', href: '/#sprout' },
       { label: 'Pricing', href: '/pricing' },
     ],
   },

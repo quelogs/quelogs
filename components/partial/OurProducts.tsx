@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { CALLBACK_PRODUCT_URL } from '@/lib/products'
 import styles from './OurProducts.module.css'
 
-type PreviewKind = 'marketing' | 'job-search' | 'property'
+type PreviewKind = 'marketing' | 'job-search'
 type PreviewColors = {
   accent: string
   shell: string
@@ -25,6 +27,9 @@ type Product = {
   description: string
   availability: string
   preview: PreviewKind
+  href: string
+  action: string
+  external: boolean
 }
 
 const PRODUCTS: Product[] = [
@@ -36,22 +41,20 @@ const PRODUCTS: Product[] = [
       'Get a hand with campaign drafts for posts, emails, and ads. You review everything before it goes out.',
     availability: 'Coming soon',
     preview: 'marketing',
+    href: '/contact?product=marketmint&topic=book-a-demo',
+    action: 'Request a demo',
+    external: false,
   },
   {
     id: 'callback',
     name: 'Callback',
     tagline: 'Find your next job',
     description: 'Keep applications and next steps together while you focus on finding the right opportunity.',
-    availability: 'Demo available',
+    availability: 'Live',
     preview: 'job-search',
-  },
-  {
-    id: 'sprout',
-    name: 'Sprout',
-    tagline: 'Track property leads',
-    description: 'See prospects, visits, and offers in one simple view built around property work.',
-    availability: 'Coming soon',
-    preview: 'property',
+    href: CALLBACK_PRODUCT_URL,
+    action: 'Open Callback',
+    external: true,
   },
 ]
 
@@ -72,11 +75,6 @@ const PREVIEW_COLORS: Record<PreviewKind, PreviewColors> = {
     shell: 'bg-product-callback-soft',
     status: 'bg-product-callback-soft text-product-callback',
   },
-  property: {
-    accent: 'text-product-sprout',
-    shell: 'bg-product-sprout-soft',
-    status: 'bg-product-sprout-soft text-product-sprout',
-  },
 }
 
 function ProductCards({ isDuplicate = false }: { isDuplicate?: boolean }) {
@@ -86,11 +84,11 @@ function ProductCards({ isDuplicate = false }: { isDuplicate?: boolean }) {
       inert={isDuplicate || undefined}
       className={`${styles['product-set']} m-0 list-none p-0`}
     >
-      {PRODUCTS.map(({ id, name, tagline, description, availability, preview }) => (
+      {PRODUCTS.map(({ id, name, tagline, description, availability, preview, href, action, external }) => (
         <li key={id} className={styles['product-card']}>
           <article
             id={isDuplicate ? undefined : id}
-            className="flex h-full flex-col rounded-3xl border border-brand-line bg-brand-surface p-4 shadow-[0_8px_24px_rgba(32,54,50,0.05)]"
+            className="flex h-full flex-col rounded-3xl border border-brand-line bg-brand-surface p-4 shadow-[0_8px_24px_rgba(32,54,50,0.05)] motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 motion-safe:hover:shadow-[0_16px_38px_rgba(32,54,50,0.12)]"
           >
             <ProductPreview kind={preview} name={name} />
             <div className="flex flex-1 flex-col px-1 pb-2 pt-5">
@@ -102,13 +100,26 @@ function ProductCards({ isDuplicate = false }: { isDuplicate?: boolean }) {
               </div>
               <p className={`mt-1 text-sm font-semibold ${PREVIEW_COLORS[preview].accent}`}>{tagline}</p>
               <p className="mt-3 flex-1 text-sm leading-6 text-brand-body">{description}</p>
-              <Link
-                href="#how-it-works"
-                tabIndex={isDuplicate ? -1 : undefined}
-                className="mt-5 inline-flex w-fit rounded-sm text-sm font-semibold text-brand-ink-soft transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
-              >
-                How we build
-              </Link>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  aria-label={external ? `${action} (opens in a new tab)` : undefined}
+                  tabIndex={isDuplicate ? -1 : undefined}
+                  className="inline-flex w-fit items-center gap-1 rounded-sm text-sm font-semibold text-brand-accent transition-colors hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
+                >
+                  {action}
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                </Link>
+                <Link
+                  href="#how-it-works"
+                  tabIndex={isDuplicate ? -1 : undefined}
+                  className="inline-flex w-fit rounded-sm text-sm font-semibold text-brand-ink-soft transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
+                >
+                  How we build
+                </Link>
+              </div>
             </div>
           </article>
         </li>
@@ -128,7 +139,7 @@ function ProductPreview({ kind, name }: { kind: PreviewKind; name: string }) {
     >
       <div className="flex items-center justify-between gap-2">
         <span className={`text-[11px] font-semibold ${colors.accent}`}>
-          {kind === 'marketing' ? 'Content drafts' : kind === 'job-search' ? 'Job search' : 'Pipeline'}
+          {kind === 'marketing' ? 'Content drafts' : 'Job search'}
         </span>
         <span className="rounded-full bg-brand-surface px-2 py-1 text-[9px] font-medium text-brand-body">
           Concept preview
@@ -169,24 +180,6 @@ function ProductPreview({ kind, name }: { kind: PreviewKind; name: string }) {
             </span>
           </div>
         </>
-      )}
-
-      {kind === 'property' && (
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {[
-            { stage: 'New', name: 'Asha', detail: '2-bed home' },
-            { stage: 'Visit', name: 'Mina', detail: 'Friday' },
-            { stage: 'Offer', name: 'Zoe', detail: 'In review' },
-          ].map(({ stage, name, detail }) => (
-            <div key={stage} className="min-w-0 rounded-xl bg-brand-surface p-2">
-              <p className={`truncate text-[9px] font-semibold ${colors.accent}`}>{stage}</p>
-              <div className="mt-2 rounded-lg bg-product-sprout-soft p-2">
-                <p className="truncate text-[9px] font-semibold text-brand-ink">{name}</p>
-                <p className="mt-1 truncate text-[8px] text-brand-muted">{detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       )}
     </div>
   )
@@ -264,7 +257,7 @@ export default function OurProducts() {
           <h2 id="products-title" className="text-3xl font-semibold tracking-[-0.04em] text-brand-ink sm:text-4xl">
             Our products
           </h2>
-          <p className="mt-4 text-base leading-7 text-brand-body">Three focused tools. Each is built around one job.</p>
+          <p className="mt-4 text-base leading-7 text-brand-body">Two focused tools. Each is built around one job.</p>
           <p id="product-scroll-instructions" className="mt-2 text-sm text-brand-muted">
             Concept previews, not live screenshots. Hover to pause, then drag or swipe to browse either way.
           </p>

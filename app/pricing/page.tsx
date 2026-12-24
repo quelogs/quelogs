@@ -1,22 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  BriefcaseBusiness,
-  Check,
-  CircleHelp,
-  Megaphone,
-  Sprout,
-} from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, Check, CircleHelp, Megaphone } from 'lucide-react'
 import SiteLayout from '@/components/partial/SiteLayout'
+import ScrollReveal from '@/components/partial/ScrollReveal'
+import { CALLBACK_PRODUCT_URL } from '@/lib/products'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Pricing',
   description:
-    'Explore Quelogs software for business marketing, job search organization, and property lead management. Contact us for current product availability and pricing.',
+    'Explore Quelogs software for business marketing and job search organization. Contact us for current product availability and pricing.',
   path: '/pricing',
 })
 
@@ -29,8 +22,9 @@ const PRODUCT_OPTIONS = [
     priceLabel: 'Pricing not published',
     priceNote: 'Details will be shared as the product becomes available.',
     features: ['Posts for social channels', 'Email campaign drafts', 'Search ad drafts'],
-    href: '/contact?product=marketmint&topic=pricing',
-    action: 'Ask about MarketMint',
+    href: '/contact?product=marketmint&topic=book-a-demo',
+    action: 'Request a demo',
+    external: false,
     icon: Megaphone,
     tone: 'marketmint' as const,
     featured: false,
@@ -39,29 +33,16 @@ const PRODUCT_OPTIONS = [
     name: 'Callback',
     category: 'Job search',
     summary: 'Keep applications and next steps together while you focus on the right opportunity.',
-    status: 'Demo available',
+    status: 'Live',
     priceLabel: 'Talk to our team',
-    priceNote: 'Request a demo to discuss current pricing.',
+    priceNote: 'Ask our team about current pricing.',
     features: ['Applications in one place', 'Next steps together', 'Keep focus on your job search'],
-    href: '/contact?product=callback&topic=pricing',
-    action: 'Request a demo',
+    href: CALLBACK_PRODUCT_URL,
+    action: 'Open Callback',
+    external: true,
     icon: BriefcaseBusiness,
     tone: 'callback' as const,
     featured: true,
-  },
-  {
-    name: 'Sprout',
-    category: 'Property leads',
-    summary: 'A simple view of prospects, visits, and offers for property work.',
-    status: 'Coming soon',
-    priceLabel: 'Pricing not published',
-    priceNote: 'Details will be shared as the product becomes available.',
-    features: ['Prospects', 'Visits', 'Offers'],
-    href: '/contact?product=sprout&topic=pricing',
-    action: 'Ask about Sprout',
-    icon: Sprout,
-    tone: 'sprout' as const,
-    featured: false,
   },
 ]
 
@@ -80,13 +61,6 @@ const PRODUCT_TONES = {
     panel: 'bg-product-callback-soft',
     accent: 'text-product-callback',
     button: 'bg-brand-green text-white hover:bg-brand-green-dark',
-  },
-  sprout: {
-    icon: 'bg-product-sprout-soft text-product-sprout',
-    featured: 'border-product-sprout/40 ring-2 ring-product-sprout/10',
-    panel: 'bg-product-sprout-soft',
-    accent: 'text-product-sprout',
-    button: 'border-product-sprout/30 text-product-sprout hover:border-product-sprout hover:bg-product-sprout-soft',
   },
 } as const
 
@@ -116,13 +90,12 @@ const PRICING_FAQS = [
   },
   {
     question: 'Can I see a product before deciding?',
-    answer:
-      'Callback currently has a demo available. MarketMint and Sprout are still coming soon; contact us if you’d like to hear when they’re available.',
+    answer: 'Callback is live. MarketMint is coming soon; request a demo and we’ll follow up about availability.',
   },
   {
     question: 'How do I ask about pricing?',
     answer:
-      'Choose a product above and use its contact link. We’ll follow up with the current availability and pricing information.',
+      'Open Callback from its product card, request a demo for MarketMint, or select Pricing in the contact form. We’ll follow up with current availability and pricing information.',
   },
 ]
 
@@ -140,10 +113,6 @@ export default function PricingPage() {
         />
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-green-contrast/20 bg-white/5 px-3 py-1.5 text-xs font-semibold tracking-[0.12em] text-brand-green-contrast">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-gold" />
-              PRICING AT QUELOGS
-            </p>
             <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.055em] sm:text-6xl">
               Clear about what’s available. Honest about what’s not.
             </h1>
@@ -184,8 +153,8 @@ export default function PricingPage() {
             </p>
             <div className="mt-6 grid gap-3 border-t border-white/10 pt-5">
               {[
-                ['Available to demo', 'Callback'],
-                ['In development', 'MarketMint · Sprout'],
+                ['Live now', 'Callback'],
+                ['Coming soon', 'MarketMint'],
                 ['Public prices', 'Not published yet'],
               ].map(([label, value]) => (
                 <div className="flex items-center justify-between gap-4 text-sm" key={label}>
@@ -213,7 +182,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-9 grid items-stretch gap-4 lg:grid-cols-3">
+          <ScrollReveal className="mt-9 grid items-stretch gap-4 lg:grid-cols-2">
             {PRODUCT_OPTIONS.map(
               ({
                 name,
@@ -225,12 +194,13 @@ export default function PricingPage() {
                 features,
                 href,
                 action,
+                external,
                 icon: Icon,
                 tone,
                 featured,
               }) => (
                 <article
-                  className={`relative flex h-full flex-col overflow-hidden rounded-3xl border bg-brand-surface p-5 shadow-[0_12px_36px_rgba(32,54,50,0.06)] sm:p-6 ${
+                  className={`relative flex h-full flex-col overflow-hidden rounded-3xl border bg-brand-surface p-5 shadow-[0_12px_36px_rgba(32,54,50,0.06)] motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 motion-safe:hover:shadow-[0_18px_44px_rgba(32,54,50,0.12)] sm:p-6 ${
                     featured ? PRODUCT_TONES[tone].featured : 'border-brand-line'
                   }`}
                   key={name}
@@ -254,7 +224,7 @@ export default function PricingPage() {
                       <span
                         aria-hidden="true"
                         className={`size-1.5 rounded-full ${
-                          status === 'Demo available' ? 'bg-product-callback' : 'bg-brand-gold'
+                          status === 'Live' ? 'bg-product-callback' : 'bg-brand-gold'
                         }`}
                       />
                       {status}
@@ -278,6 +248,9 @@ export default function PricingPage() {
                         PRODUCT_TONES[tone].button
                       }`}
                       href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noopener noreferrer' : undefined}
+                      aria-label={external ? `${action} (opens in a new tab)` : undefined}
                     >
                       {action}
                       <ArrowRight aria-hidden="true" className="size-4" />
@@ -286,7 +259,7 @@ export default function PricingPage() {
                 </article>
               ),
             )}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 

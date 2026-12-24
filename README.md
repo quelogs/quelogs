@@ -2,13 +2,12 @@
 
 ### Practical software for everyday work
 
-Quelogs builds focused software for small business marketing, job search organization, and property lead management. Each product is designed around a specific job, so people can spend less time keeping track of work and more time getting it done.
+Quelogs builds focused software for small business marketing and job search organization. Each product is designed around a specific job, so people can spend less time keeping track of work and more time getting it done.
 
 ## Our products
 
 - **MarketMint** helps businesses draft campaigns for social posts, email, and search ads. Coming soon.
-- **Callback** helps job seekers organize applications and follow-ups. Demo available.
-- **Sprout** helps property professionals keep prospects, visits, and offers together. Coming soon.
+- **Callback** helps job seekers organize applications and follow-ups. [Live at callback.quelogs.com](https://callback.quelogs.com).
 
 Learn more at [quelogs.com](https://quelogs.com) or contact us at [hello@quelogs.com](mailto:hello@quelogs.com).
 

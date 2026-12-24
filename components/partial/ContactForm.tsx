@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { ArrowUpRight, Mail, Send } from 'lucide-react'
 import { parseAsStringEnum, useQueryStates } from 'nuqs'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import {
   CONTACT_EMAIL,
@@ -93,6 +93,7 @@ export default function ContactForm() {
     register,
     reset,
     setValue,
+    control,
   } = useForm<ContactFormValues>({
     defaultValues: DEFAULT_CONTACT_VALUES,
     resolver: zodResolver(contactFormSchema),
@@ -106,6 +107,7 @@ export default function ContactForm() {
   })
   const topicField = register('topic')
   const productField = register('product')
+  const selectedTopic = useWatch({ control, name: 'topic' })
 
   useEffect(() => {
     setValue('topic', contactQuery.topic)
@@ -129,7 +131,9 @@ export default function ContactForm() {
           What can we help with?
         </h2>
         <p className="mt-3 text-sm leading-6 text-brand-body">
-          Share a little context and we’ll get back to you by email.
+          {selectedTopic === 'book-a-demo'
+            ? 'Send a demo request and our team will follow up about availability and scheduling.'
+            : 'Share a little context and we’ll get back to you by email.'}
         </p>
       </div>
 
@@ -239,7 +243,11 @@ export default function ContactForm() {
             aria-invalid={Boolean(errors.message)}
             className="box-border block min-h-36 w-full min-w-0 resize-y rounded-xl border border-brand-line bg-brand-surface px-3.5 py-3 text-base font-normal leading-6 text-brand-ink outline-none transition focus:border-brand-focus focus:ring-3 focus:ring-brand-focus/30"
             id="contact-message"
-            placeholder="A few details about what you need is a great start."
+            placeholder={
+              selectedTopic === 'book-a-demo'
+                ? 'Tell us what you’d like to see, or ask us to suggest a time.'
+                : 'A few details about what you need is a great start.'
+            }
             rows={5}
           />
           {errors.message && (
