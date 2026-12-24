@@ -95,7 +95,7 @@ export default function SiteHeader() {
         } bg-black px-4 shadow-[0_8px_30px_rgba(27,51,43,0.07)] backdrop-blur-xl transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none`}
       >
         <div className="flex min-h-16 items-center justify-between gap-4 py-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-20">
             <Link
               href="/"
               aria-label="Quelogs home"
@@ -112,7 +112,7 @@ export default function SiteHeader() {
                 onMouseEnter={handleDesktopMenuMouseEnter}
                 onMouseLeave={handleDesktopMenuMouseLeave}
               >
-                <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-md px-3.5 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-wash hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-md px-3.5 py-2.5 font-semibold text-xl transition-colors hover:bg-brand-wash hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus [&::-webkit-details-marker]:hidden">
                   Products
                   <ChevronDown
                     aria-hidden="true"
@@ -126,7 +126,7 @@ export default function SiteHeader() {
                 </div>
               </details>
               <Link
-                className="rounded-full px-3.5 py-2.5 text-sm font-semibold text-brand-body transition-colors hover:bg-brand-wash hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
+                className="rounded-md px-3.5 py-2.5 text-xl font-semibold transition-colors hover:bg-brand-wash hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
                 href="/pricing"
               >
                 Pricing
