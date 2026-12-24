@@ -4,6 +4,8 @@ import { Geist } from 'next/font/google'
 import { cn } from '@/lib/utils'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import TanStackQueryClientProvider from '@/components/provider/TanStackQueryClientProvider'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -20,6 +22,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <TanStackQueryClientProvider>
           <NuqsAdapter>{children}</NuqsAdapter>
         </TanStackQueryClientProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
