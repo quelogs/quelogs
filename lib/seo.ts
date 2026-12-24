@@ -3,10 +3,23 @@ import type { Metadata } from 'next'
 export const SITE_NAME = 'Quelogs'
 export const SITE_URL = 'https://quelogs.com'
 export const SITE_DESCRIPTION =
-  'Quelogs builds focused software for small business marketing and job search organization.'
-export const DEFAULT_TITLE = 'Practical Software for Everyday Work | Quelogs'
+  'Quelogs builds software for small business marketing and job search. Callback is a live job application tracker; MarketMint marketing tools are coming soon.'
+export const SITE_KEYWORDS = [
+  'Quelogs',
+  'small business software',
+  'small business marketing software',
+  'marketing campaign software',
+  'email campaign drafts',
+  'social media content drafts',
+  'search ad drafts',
+  'job search software',
+  'job application tracker',
+  'job application tracking app',
+  'job application organizer',
+]
+export const DEFAULT_TITLE = 'Small Business Marketing & Job Search Software | Quelogs'
 export const SOCIAL_IMAGE = '/opengraph-image'
-export const SOCIAL_IMAGE_ALT = 'Quelogs: practical software for everyday work'
+export const SOCIAL_IMAGE_ALT = 'Quelogs: small business marketing and job application software'
 
 export function createPageMetadata({
   title,
@@ -22,6 +35,7 @@ export function createPageMetadata({
   return {
     title,
     description,
+    keywords: SITE_KEYWORDS,
     alternates: {
       canonical: path,
     },

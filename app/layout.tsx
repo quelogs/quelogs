@@ -2,7 +2,15 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Geist } from 'next/font/google'
 import { cn } from '@/lib/utils'
-import { DEFAULT_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT } from '@/lib/seo'
+import {
+  DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+  SOCIAL_IMAGE_ALT,
+} from '@/lib/seo'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
@@ -47,6 +55,7 @@ export const metadata: Metadata = {
     template: '%s | Quelogs',
   },
   description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
   applicationName: SITE_NAME,
   creator: SITE_NAME,
   publisher: SITE_NAME,

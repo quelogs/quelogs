@@ -7,9 +7,9 @@ import { CALLBACK_PRODUCT_URL } from '@/lib/products'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Pricing',
+  title: 'Marketing & Job Search Software Pricing',
   description:
-    'Explore Quelogs software for business marketing and job search organization. Contact us for current product availability and pricing.',
+    'Compare MarketMint small business marketing tools and Callback, a live job application tracker. Ask Quelogs about product availability and pricing.',
   path: '/pricing',
 })
 

@@ -4,12 +4,13 @@ import HeroSection from '@/components/partial/HeroSection'
 import HowItWorks from '@/components/partial/HowItWorks'
 import OurProducts from '@/components/partial/OurProducts'
 import SiteLayout from '@/components/partial/SiteLayout'
-import { createPageMetadata, DEFAULT_TITLE, SITE_DESCRIPTION } from '@/lib/seo'
+import { createPageMetadata, DEFAULT_TITLE } from '@/lib/seo'
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: 'Practical Software for Everyday Work',
-    description: SITE_DESCRIPTION,
+    title: 'Small Business Marketing & Job Search Software',
+    description:
+      'Quelogs builds focused software for small business marketing and job searching. Callback is a live job application tracker; MarketMint marketing campaign tools are coming soon.',
     path: '/',
   }),
   title: {
