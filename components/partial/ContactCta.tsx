@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-
-const DEMO_HREF = 'mailto:hello@quelogs.com?subject=Book%20a%20demo'
+import { BOOK_DEMO_HREF } from '@/lib/contact'
 const CONTACT_HREF = '/contact'
 
 export default function ContactCta() {
@@ -17,7 +16,7 @@ export default function ContactCta() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href={DEMO_HREF}
+              href={BOOK_DEMO_HREF}
               className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
             >
               Book a demo

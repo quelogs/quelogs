@@ -39,13 +39,10 @@ export default function CareersPage() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-brand-night text-white">
+        <div aria-hidden="true" className="absolute -right-32 -top-40 size-104 rounded-full border border-white/10" />
         <div
           aria-hidden="true"
-          className="absolute -right-32 -top-40 size-[26rem] rounded-full border border-white/10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-16 -top-24 size-[18rem] rounded-full border border-brand-green-contrast/20"
+          className="absolute -right-16 -top-24 size-72 rounded-full border border-brand-green-contrast/20"
         />
         <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
           <nav aria-label="Breadcrumb" className="text-sm text-white/55">

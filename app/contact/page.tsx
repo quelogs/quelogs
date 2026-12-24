@@ -1,8 +1,10 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight, BriefcaseBusiness, CalendarDays, Mail } from 'lucide-react'
 import ContactForm from '@/components/partial/ContactForm'
 import SiteLayout from '@/components/partial/SiteLayout'
+import { BOOK_DEMO_HREF } from '@/lib/contact'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
@@ -16,15 +18,15 @@ const CONTACT_OPTIONS = [
     icon: Mail,
     title: 'General questions',
     detail: 'Tell us what you are looking for.',
-    label: 'hello@quelogs.com',
-    href: 'mailto:hello@quelogs.com',
+    label: 'Send a message',
+    href: '/contact?topic=product-question#contact-form',
   },
   {
     icon: CalendarDays,
     title: 'See a product in action',
     detail: 'Request a conversation about a demo.',
     label: 'Book a demo',
-    href: 'mailto:hello@quelogs.com?subject=Book%20a%20demo',
+    href: `${BOOK_DEMO_HREF}#contact-form`,
   },
   {
     icon: BriefcaseBusiness,
@@ -99,7 +101,19 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div
+                  aria-busy="true"
+                  className="min-h-72 rounded-3xl border border-brand-line bg-brand-surface p-5 shadow-[0_16px_48px_rgba(32,54,50,0.08)] sm:p-8"
+                >
+                  <p className="text-sm font-semibold text-brand-accent">Contact form</p>
+                  <p className="mt-3 text-sm text-brand-body">Loading message form…</p>
+                </div>
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
         </div>
       </section>

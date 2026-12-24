@@ -32,7 +32,7 @@ export default function HowItWorks() {
               <span className="text-xs font-bold tracking-[0.12em] text-brand-accent">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-4 text-xl font-semibold tracking-[-0.025em] text-brand-ink">{title}</h3>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight text-brand-ink">{title}</h3>
               <p className="mt-3 text-sm leading-6 text-brand-body">{description}</p>
             </li>
           ))}

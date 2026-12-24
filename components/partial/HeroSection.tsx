@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-
-const DEMO_HREF = 'mailto:hello@quelogs.com?subject=Book%20a%20demo'
+import { BOOK_DEMO_HREF } from '@/lib/contact'
 
 const PIPELINE_COLUMNS = [
   { title: 'New', person: 'Asha Rai', detail: '2-bed home' },
@@ -14,7 +13,7 @@ function SproutPreview() {
     <div
       role="img"
       aria-label="Concept preview of a Sprout property sales pipeline"
-      className="rounded-[1.75rem] border border-brand-line bg-brand-surface p-3 shadow-[0_24px_60px_rgba(32,54,50,0.12)] motion-safe:animate-[fade-up_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-safe:[animation-delay:120ms] sm:p-4"
+      className="rounded-[1.75rem] border border-brand-line bg-brand-surface p-3 shadow-[0_24px_60px_rgba(32,54,50,0.12)] motion-safe:animate-[fade-up_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-safe:animation-delay-120 sm:p-4"
     >
       <div className="flex items-center justify-between gap-3 px-1 pb-3">
         <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -80,7 +79,7 @@ export default function HeroSection() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href={DEMO_HREF}
+              href={BOOK_DEMO_HREF}
               className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-green px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
             >
               Book a demo

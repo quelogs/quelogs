@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils'
 import { DEFAULT_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_IMAGE, SOCIAL_IMAGE_ALT } from '@/lib/seo'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import QueryProvider from '@/components/provider/QueryProvider'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -84,7 +86,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
-        {children}
+        <NuqsAdapter>
+          <QueryProvider>{children}</QueryProvider>
+        </NuqsAdapter>
         <Analytics />
         <SpeedInsights />
       </body>

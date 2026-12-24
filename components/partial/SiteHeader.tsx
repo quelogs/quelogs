@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, type MouseEvent } from 'react'
 import { ArrowUpRight, BriefcaseBusiness, ChevronDown, Megaphone, Menu, Sprout, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { BOOK_DEMO_HREF } from '@/lib/contact'
 
 const PRODUCTS: {
   name: string
@@ -34,8 +35,6 @@ const PRODUCTS: {
     iconClassName: 'bg-product-sprout-soft text-product-sprout',
   },
 ]
-
-const DEMO_HREF = 'mailto:hello@quelogs.com?subject=Book%20a%20demo'
 
 function ProductLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
@@ -141,7 +140,7 @@ export default function SiteHeader() {
           </Button>
           <div className="hidden shrink-0 items-center gap-2 sm:flex">
             <Link
-              href={DEMO_HREF}
+              href={BOOK_DEMO_HREF}
               className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-green px-5 text-sm font-semibold text-white shadow-sm shadow-brand-green/20 transition-colors hover:bg-brand-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
             >
               Book a demo
@@ -171,7 +170,7 @@ export default function SiteHeader() {
             </div>
           </details>
           <Link
-            href={DEMO_HREF}
+            href={BOOK_DEMO_HREF}
             onClick={handleCloseMobileMenu}
             className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
           >

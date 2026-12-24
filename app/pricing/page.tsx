@@ -29,7 +29,7 @@ const PRODUCT_OPTIONS = [
     priceLabel: 'Pricing not published',
     priceNote: 'Details will be shared as the product becomes available.',
     features: ['Posts for social channels', 'Email campaign drafts', 'Search ad drafts'],
-    href: 'mailto:hello@quelogs.com?subject=MarketMint%20pricing',
+    href: '/contact?product=marketmint&topic=pricing',
     action: 'Ask about MarketMint',
     icon: Megaphone,
     tone: 'marketmint' as const,
@@ -43,7 +43,7 @@ const PRODUCT_OPTIONS = [
     priceLabel: 'Talk to our team',
     priceNote: 'Request a demo to discuss current pricing.',
     features: ['Applications in one place', 'Next steps together', 'Keep focus on your job search'],
-    href: 'mailto:hello@quelogs.com?subject=Callback%20demo%20and%20pricing',
+    href: '/contact?product=callback&topic=pricing',
     action: 'Request a demo',
     icon: BriefcaseBusiness,
     tone: 'callback' as const,
@@ -57,7 +57,7 @@ const PRODUCT_OPTIONS = [
     priceLabel: 'Pricing not published',
     priceNote: 'Details will be shared as the product becomes available.',
     features: ['Prospects', 'Visits', 'Offers'],
-    href: 'mailto:hello@quelogs.com?subject=Sprout%20pricing',
+    href: '/contact?product=sprout&topic=pricing',
     action: 'Ask about Sprout',
     icon: Sprout,
     tone: 'sprout' as const,
@@ -132,11 +132,11 @@ export default function PricingPage() {
       <section className="relative isolate overflow-hidden bg-brand-night text-white">
         <div
           aria-hidden="true"
-          className="absolute -right-36 -top-40 -z-10 size-[34rem] rounded-full border border-brand-green-contrast/15"
+          className="absolute -right-36 -top-40 -z-10 size-136 rounded-full border border-brand-green-contrast/15"
         />
         <div
           aria-hidden="true"
-          className="absolute -right-16 -top-20 -z-10 size-[22rem] rounded-full border border-brand-gold-soft/15"
+          className="absolute -right-16 -top-20 -z-10 size-88 rounded-full border border-brand-gold-soft/15"
         />
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
@@ -161,7 +161,7 @@ export default function PricingPage() {
               </Link>
               <Link
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-focus"
-                href="/contact"
+                href="/contact?topic=pricing"
               >
                 Talk to our team
                 <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -169,7 +169,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-white/10 bg-white/[0.06] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur sm:p-7">
+          <aside className="rounded-3xl border border-white/10 bg-white/6 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold text-brand-gold-contrast">No placeholder rates</p>
@@ -259,7 +259,7 @@ export default function PricingPage() {
                       />
                       {status}
                     </div>
-                    <p className="mt-3 text-lg font-semibold tracking-[-0.025em] text-brand-ink">{priceLabel}</p>
+                    <p className="mt-3 text-lg font-semibold tracking-tight text-brand-ink">{priceLabel}</p>
                     <p className="mt-1 text-xs leading-5 text-brand-body">{priceNote}</p>
                   </div>
 
@@ -355,7 +355,7 @@ export default function PricingPage() {
           </div>
           <Link
             className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-brand-green px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-green-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-focus"
-            href="/contact"
+            href="/contact?topic=pricing"
           >
             Contact Quelogs
             <ArrowUpRight aria-hidden="true" className="size-4" />
