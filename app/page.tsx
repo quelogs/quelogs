@@ -1,3 +1,5 @@
+import SiteHeader from '@/components/partial/site-header'
+
 export default function Home() {
-  return <div>hello</div>
+  return <SiteHeader />
 }
