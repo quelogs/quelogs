@@ -1,0 +1,66 @@
+.product-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.product-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.product-viewport[data-dragging='true'] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.product-track {
+  display: flex;
+  width: max-content;
+  animation: product-marquee 52s linear infinite;
+}
+
+.product-set {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.product-card {
+  flex: 0 0 min(82vw, 22rem);
+}
+
+.product-viewport:hover .product-track,
+.product-viewport:focus-within .product-track,
+.product-viewport[data-dragging='true'] .product-track {
+  animation-play-state: paused;
+}
+
+@keyframes product-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .product-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .product-track {
+    animation: none;
+  }
+
+  .product-set[aria-hidden='true'] {
+    display: none;
+  }
+
+  .product-card {
+    scroll-snap-align: start;
+  }
+}

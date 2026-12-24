@@ -2,11 +2,46 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-soft: var(--brand-ink-soft);
+  --color-brand-body: var(--brand-body);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-line: var(--brand-line);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-wash: var(--brand-wash);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-green-soft: var(--brand-green-soft);
+  --color-brand-green-line: var(--brand-green-line);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-green-contrast: var(--brand-green-contrast);
+  --color-brand-focus: var(--brand-focus);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-contrast: var(--brand-gold-contrast);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-brand-night: var(--brand-night);
+  --color-brand-footer: var(--brand-footer);
+  --color-product-marketmint: var(--product-marketmint);
+  --color-product-marketmint-soft: var(--product-marketmint-soft);
+  --color-product-callback: var(--product-callback);
+  --color-product-callback-soft: var(--product-callback-soft);
+  --color-product-sprout: var(--product-sprout);
+  --color-product-sprout-soft: var(--product-sprout-soft);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,72 +83,100 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  color-scheme: light;
+  --brand-ink: #203632;
+  --brand-ink-soft: #3d524d;
+  --brand-body: #56675f;
+  --brand-muted: #5f6e65;
+  --brand-line: #dfe3da;
+  --brand-paper: #f8f7f1;
+  --brand-wash: #eff3ec;
+  --brand-surface: #fffefa;
+  --brand-green: #2f6e5d;
+  --brand-green-dark: #24564b;
+  --brand-green-soft: #e6f0e9;
+  --brand-green-line: #b9d2c5;
+  --brand-accent: #2f6e5d;
+  --brand-green-contrast: #e6f0e9;
+  --brand-focus: #2f6e5d;
+  --brand-gold: #795719;
+  --brand-gold-contrast: #f6f0e1;
+  --brand-gold-soft: #f6f0e1;
+  --brand-night: #173330;
+  --brand-footer: #142925;
+  --product-marketmint: #994a34;
+  --product-marketmint-soft: #f7ece6;
+  --product-callback: #2f6e5d;
+  --product-callback-soft: #e6f0e9;
+  --product-sprout: #596a3d;
+  --product-sprout-soft: #eef1e5;
+  --background: var(--brand-paper);
+  --foreground: var(--brand-ink);
+  --card: var(--brand-surface);
+  --card-foreground: var(--brand-ink);
+  --popover: var(--brand-surface);
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-green);
+  --primary-foreground: #fffefa;
+  --secondary: var(--brand-wash);
+  --secondary-foreground: var(--brand-ink);
+  --muted: var(--brand-wash);
+  --muted-foreground: var(--brand-body);
+  --accent: var(--product-marketmint-soft);
+  --accent-foreground: var(--product-marketmint);
+  --destructive: #b6473e;
+  --border: var(--brand-line);
+  --input: #d3dbd2;
+  --ring: var(--brand-focus);
+  --chart-1: var(--brand-green);
+  --chart-2: var(--product-marketmint);
+  --chart-3: var(--product-sprout);
+  --chart-4: var(--brand-gold);
+  --chart-5: var(--brand-ink-soft);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--brand-surface);
+  --sidebar-foreground: var(--brand-ink);
+  --sidebar-primary: var(--brand-green);
+  --sidebar-primary-foreground: #fffefa;
+  --sidebar-accent: var(--brand-wash);
+  --sidebar-accent-foreground: var(--brand-ink);
+  --sidebar-border: var(--brand-line);
+  --sidebar-ring: var(--brand-focus);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --brand-ink: #f3f1e7;
+    --brand-ink-soft: #d4ded4;
+    --brand-body: #bfcbc1;
+    --brand-muted: #9caca0;
+    --brand-line: #3a4b43;
+    --brand-paper: #141d19;
+    --brand-wash: #1b2b24;
+    --brand-surface: #202e28;
+    --brand-green: #2f6e5d;
+    --brand-green-dark: #24564b;
+    --brand-green-soft: #293f35;
+    --brand-green-line: #456858;
+    --brand-accent: #8fbea4;
+    --brand-green-contrast: #b3d3bd;
+    --brand-focus: #8fbea4;
+    --brand-gold: #e3c179;
+    --brand-gold-contrast: #e3c179;
+    --brand-gold-soft: #3b311f;
+    --brand-night: #102a24;
+    --brand-footer: #0d211d;
+    --product-marketmint: #e7a58f;
+    --product-marketmint-soft: #422e27;
+    --product-callback: #98c9ad;
+    --product-callback-soft: #2a4136;
+    --product-sprout: #bccb8a;
+    --product-sprout-soft: #333d2b;
+    --primary-foreground: #fffefa;
+    --input: rgb(243 241 231 / 18%);
+    --destructive: #d66b61;
+  }
 }
 
 @layer base {
